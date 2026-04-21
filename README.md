@@ -72,6 +72,11 @@ REACT_APP_API_URL=http://localhost:5000
 
 ---
 
+## 🌐 Live Demo
+
+Frontend: https://smart-expense-splitter-zeta.vercel.app  
+Backend: https://smart-expense-backend-u7nz.onrender.com
+
 ## 🚀 Local Setup (Step-by-Step)
 
 ### Prerequisites
