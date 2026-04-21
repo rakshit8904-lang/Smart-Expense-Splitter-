@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-body text-ink bg-slate-cool;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4,h5,h6 { @apply font-display; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ink text-white font-display font-semibold px-5 py-2.5 rounded-xl
+           hover:bg-ink-soft active:scale-95 transition-all duration-150 shadow-sm
+           focus:outline-none focus:ring-2 focus:ring-ink/30;
+  }
+  .btn-sage {
+    @apply bg-sage text-white font-display font-semibold px-5 py-2.5 rounded-xl
+           hover:bg-sage-dark active:scale-95 transition-all duration-150 shadow-sm
+           focus:outline-none focus:ring-2 focus:ring-sage/30;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-ink font-display font-medium px-4 py-2 rounded-xl
+           hover:bg-slate-cool border border-slate-border active:scale-95 transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-ink/10;
+  }
+  .btn-danger {
+    @apply bg-coral-pale text-coral font-display font-medium px-4 py-2 rounded-xl
+           hover:bg-coral hover:text-white active:scale-95 transition-all duration-150
+           focus:outline-none;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-slate-border/60;
+  }
+  .input {
+    @apply w-full border border-slate-border rounded-xl px-3.5 py-2.5 text-sm font-body
+           bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-sage/40
+           focus:border-sage transition-all duration-150;
+  }
+  .label {
+    @apply block text-xs font-display font-semibold text-gray-500 uppercase tracking-wider mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium;
+  }
+  .tag-food    { @apply bg-amber-pale text-amber-warm; }
+  .tag-travel  { @apply bg-blue-50 text-blue-500; }
+  .tag-rent    { @apply bg-purple-50 text-purple-500; }
+  .tag-entertainment { @apply bg-pink-50 text-pink-500; }
+  .tag-utilities { @apply bg-slate-100 text-slate-600; }
+  .tag-others  { @apply bg-gray-100 text-gray-500; }
+}
+
+/* Sidebar scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ddd; border-radius: 99px; }
+
+/* Fade-in animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.3s ease both; }
+
+/* Stagger children */
+.stagger > * { animation: fadeUp 0.3s ease both; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
